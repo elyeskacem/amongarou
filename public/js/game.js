@@ -120,7 +120,7 @@ export class Game {
     if (esc && Math.random() < dt * 0.16) { st.bolt(); sfx.thunder(); }
     const fog = S.g.fx?.k === 'fog'; this.fog = lerp(this.fog || 0, fog ? (pr.role === 'infected' ? 0.45 : 1.25) : 0, 1 - Math.exp(-dt * 1.6)); if (fog && pr.role !== 'infected' && !ghost) md = mood('day', 'storm', 0.6);
     const look = dir || [0, 0]; this.lead = [lerp(this.lead?.[0] || 0, look[0] * 14, 0.05), lerp(this.lead?.[1] || 0, look[1] * 14, 0.05)]; st.look(me.x + this.lead[0], me.y - 8 + this.lead[1], dt, this.first); this.first = false;
-    const spores = S.g.fx?.k === 'spores'; st.render(dt, { people, me: ghost || spec || pr.hidden ? null : me, mood: md, moodSpeed: this.sincePh < 3 ? 1.4 : 3, lights, fireflies: night, leaves: ph === P.DAY, rain: esc ? 1 : 0, boat: esc, fog: this.fog, mistc: night ? undefined : [0.72, 0.78, 0.8], spores, wave: spores && pr.role !== 'infected' ? 0.9 : 0, dread: Math.max(0, threat) * 0.5 });
+    const spores = S.g.fx?.k === 'spores'; st.render(dt, { people, me: ghost || spec || pr.hidden ? null : me, mood: md, moodSpeed: this.sincePh < 3 ? 1.4 : 3, lights, fireflies: night, leaves: ph === P.DAY, rain: esc ? 1 : 0, boat: esc, fog: this.fog, eye: this.fog > 0.05 ? me : null, clear: SIGHT.fog, mistc: night ? undefined : [0.72, 0.78, 0.8], spores, wave: spores && pr.role !== 'infected' ? 0.9 : 0, dread: Math.max(0, threat) * 0.5 });
     this.hudMarks(g, tags, dt, ph, spec, ghost);
   }
   hudMarks(g, tags, dt, ph, spec, ghost) {

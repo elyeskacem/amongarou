@@ -2,7 +2,7 @@
 const VS = 'attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;gl_Position=vec4(p,0.,1.);}';
 const BLUR = `precision mediump float;varying vec2 v;uniform sampler2D t;uniform vec2 d;
 void main(){vec3 c=texture2D(t,v).rgb*.2;c+=(texture2D(t,v+d).rgb+texture2D(t,v-d).rgb)*.17;c+=(texture2D(t,v+d*2.3).rgb+texture2D(t,v-d*2.3).rgb)*.12;c+=(texture2D(t,v+d*4.1).rgb+texture2D(t,v-d*4.1).rgb)*.075;c+=(texture2D(t,v+d*6.4).rgb+texture2D(t,v-d*6.4).rgb)*.035;gl_FragColor=vec4(c,1.);}`;
-const FINAL = `precision highp float;varying vec2 v;uniform sampler2D scene,light,glow,bloom;uniform vec2 res,frac,cam;uniform float time,mist,cloud,wave,flash,sat,vig,bl;uniform vec3 mistc,tint;
+const FINAL = `precision highp float;varying vec2 v;uniform sampler2D scene,light,glow,bloom;uniform vec2 res,frac,cam,eye;uniform float clr,time,mist,cloud,wave,flash,sat,vig,bl;uniform vec3 mistc,tint;
 float h(vec2 p){p=fract(p*vec2(.1031,.1030));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
 float b4(vec2 p){vec2 q=mod(p,4.);float a=mod(q.x,2.),b=mod(q.y,2.),c=floor(q.x*.5),d=floor(q.y*.5);return ((a+b-2.*a*b)*2.+b)/4.+((c+d-2.*c*d)*2.+d)/16.-.47;}
@@ -11,7 +11,7 @@ vec2 cell=floor(px),s=(cell+.5)/res,wp=cell+cam;vec3 c=texture2D(scene,s).rgb;ve
 l=mix(l,1.+(l-1.)*.38,step(1.,l));float k=b4(cell);l=floor(l*22.+k+.5)/22.;
 if(cloud>0.){float q=n(wp*.007+vec2(time*.03,time*.012))*.65+n(wp*.019+vec2(time*.04,0.))*.35;l*=1.-cloud*floor(smoothstep(.5,.68,q)*3.+.5+k*.8)/3.;}
 float g=dot(c,vec3(.3,.59,.11));c=mix(vec3(g),c,sat)*l;c+=texture2D(glow,s).rgb*.55;c+=texture2D(bloom,px/res).rgb*bl;
-if(mist>0.){float m=n(wp*.012+vec2(time*.05,time*.02))*.6+n(wp*.031-vec2(time*.07,0.))*.4;m=floor(smoothstep(.25,.95,m+mist*.35)*7.+k+.5)/7.;c=mix(c,mistc,clamp(m*mist,0.,.93));}
+if(mist>0.){float m=n(wp*.012+vec2(time*.05,time*.02))*.6+n(wp*.031-vec2(time*.07,0.))*.4;m=floor(smoothstep(.25,.95,m+mist*.35)*7.+k+.5)/7.;float q=clr>0.?smoothstep(clr*.55,clr*1.25,distance(cell,eye)):1.;c=mix(c,mistc,clamp(m*mist*mix(.16,1.,q),0.,.93));}
 c*=tint;vec2 q=v-.5;c*=1.-vig*smoothstep(.28,.85,length(q));c+=flash;gl_FragColor=vec4(c,1.);}`;
 
 export class Post {
@@ -41,7 +41,7 @@ export class Post {
     pass(this.t.glow, this.fa, 1.1, 0); pass(this.t.a, this.fb, 0, 1.1); pass(this.t.b, this.fa, 2.2, 0); pass(this.t.a, this.fb, 0, 2.2);
     gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, this.cv.width, this.cv.height); const { p, u } = this.final; gl.useProgram(p);
     [['scene', this.t.scene], ['light', this.t.light], ['glow', this.t.glow], ['bloom', this.t.b]].forEach(([n, t], i) => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, t); gl.uniform1i(u[n], i); });
-    gl.uniform2f(u.res, scene.width, scene.height); gl.uniform2f(u.frac, o.fx, o.fy); gl.uniform2f(u.cam, o.cx, o.cy);
+    gl.uniform2f(u.res, scene.width, scene.height); gl.uniform2f(u.frac, o.fx, o.fy); gl.uniform2f(u.cam, o.cx, o.cy); gl.uniform2f(u.eye, o.ex || 0, o.ey || 0); gl.uniform1f(u.clr, o.clr || 0);
     for (const k of ['time', 'mist', 'cloud', 'wave', 'flash', 'sat', 'vig']) gl.uniform1f(u[k], o[k] || 0); gl.uniform1f(u.bl, o.bloom ?? 0.9); gl.uniform3fv(u.mistc, o.mistc || [0.6, 0.7, 0.75]); gl.uniform3fv(u.tint, o.tint || [1, 1, 1]);
     gl.drawArrays(gl.TRIANGLES, 0, 3); gl.activeTexture(gl.TEXTURE0);
   }

@@ -14,7 +14,7 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #0a0e24; col
 body { position: fixed; inset: 0; }
 #view, #over { position: fixed; inset: 0; width: 100vw; height: 100dvh; touch-action: none; }
 #ui { position: fixed; inset: 0 0 auto; height: var(--vh); pointer-events: none; }
-#ui > *, .veil { pointer-events: auto; }
+:where(#ui) > :where(*), .veil { pointer-events: auto; }
 h1, h2, h3, p { margin: 0; } h1, h2, h3, .btn, .code { font-family: var(--display); font-weight: 400; }
 .logo h1, .banner h2, .finale h2 { font-family: var(--logo); font-weight: 700; }
 button, input, select { font: inherit; color: inherit; } button { cursor: pointer; touch-action: manipulation; }

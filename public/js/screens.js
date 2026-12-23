@@ -116,9 +116,11 @@ export function openTask(id, game) {
 }
 export function showMap(game) {
   const st = game.stage, W = st.world, k = 0.5, c = h('canvas.mapview', { 'aria-label': 'Map' }); c.width = W.w * k; c.height = W.h * k; const g = c.getContext('2d'); g.imageSmoothingEnabled = false; g.drawImage(st.art.base, 0, 0, c.width, c.height); for (const it of st.items) if (it.s && !it.hidden && it.s.h > 24) g.drawImage(it.s.f[0], (it.x - it.s.ax) * k, (it.y - it.s.ay) * k, it.s.w * k, it.s.h * k); if (S.g.ph === P.NIGHT) { g.fillStyle = '#0a0e2499'; g.fillRect(0, 0, c.width, c.height); }
-  const put = (o, name, r = 1) => g.drawImage(iconEl(name, 24), o.x * k - 12 * r, o.y * k - 26 * r, 24 * r, 24 * r), box = (o, col) => { g.fillStyle = '#1a1626'; g.fillRect(o.x * k - 16, o.y * k - 30, 32, 32); g.fillStyle = col; g.fillRect(o.x * k - 14, o.y * k - 28, 28, 28); };
-  for (const p of W.map.places) { g.font = '19px "Jersey 15"'; g.textAlign = 'center'; g.lineWidth = 4; g.strokeStyle = '#1a1626'; g.strokeText(cap(p.name.replace('the ', '')), p.x * k, p.y * k + 20); g.fillStyle = '#fbf6e6'; g.fillText(cap(p.name.replace('the ', '')), p.x * k, p.y * k + 20); }
-  if (S.g.jam) { box(W.map.radio, '#d7263d'); put(W.map.radio, 'static'); } else for (const id of S.priv.tasks || []) { const s = W.map.stations.find((q) => q.id === id); if (s) { box(s, '#ffd36b'); put(s, 'wrench'); } } const f = portrait(mine().look, 2); g.fillStyle = '#5fdcc9'; g.fillRect(game.me.x * k - 23, game.me.y * k - 41, 46, 44); g.fillStyle = '#1a1626'; g.fillRect(game.me.x * k - 21, game.me.y * k - 39, 42, 40); g.drawImage(f, game.me.x * k - 20, game.me.y * k - 38);
+  const z = innerWidth < 700 ? 1.6 : 1, X = (v, m) => Math.max(m, Math.min(c.width - m, v)), box = (o, name, col) => { const r = 17 * z, x = X(o.x * k, r), y = o.y * k - r; g.fillStyle = col; g.fillRect(x - r, y - r, r * 2, r * 2); g.fillStyle = '#1a1626'; g.fillRect(x - r + 3, y - r + 3, r * 2 - 6, r * 2 - 6); g.drawImage(iconEl(name, 24), x - 12 * z, y - 12 * z, 24 * z, 24 * z); };
+  g.font = `${19 * z}px "Jersey 15"`; g.textAlign = 'center'; g.lineWidth = 5 * z; g.lineJoin = 'round';
+  for (const p of W.map.places) { const t = cap(p.name.replace('the ', '')), x = X(p.x * k, g.measureText(t).width / 2 + 6); g.strokeStyle = '#1a1626'; g.strokeText(t, x, p.y * k + 20 * z); g.fillStyle = '#fbf6e6'; g.fillText(t, x, p.y * k + 20 * z); }
+  if (S.g.jam) box(W.map.radio, 'static', '#ff6a5a'); else for (const id of S.priv.tasks || []) { const s = W.map.stations.find((q) => q.id === id); if (s) box(s, 'wrench', '#ffd36b'); }
+  if (!S.priv.spec) { const mx = game.me.x * k, my = game.me.y * k, f = portrait(mine().look, 2); g.fillStyle = '#5fdcc9'; g.fillRect(mx - 23 * z, my - 41 * z, 46 * z, 44 * z); g.fillStyle = '#1a1626'; g.fillRect(mx - 20 * z, my - 38 * z, 40 * z, 38 * z); g.drawImage(f, mx - 20 * z, my - 38 * z, 40 * z, 38 * z); }
   sheet(W.map.name, h('div.in', null, c), { wide: true });
 }
 

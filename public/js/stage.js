@@ -120,7 +120,7 @@ export class Stage {
     this.weather(dt, o, cx, cy, lamp); this.particles(dt, cx, cy);
     l.globalAlpha = 1;
     if (o.after) o.after(s, gl, cx, cy);
-    this.post.draw({ scene: this.scene, light: this.light, glow: this.glow, fx: X - Math.floor(X), fy: Y - Math.floor(Y), cx, cy, time: t, mist: (o.fog || 0) + m.mist, cloud: m.cloud, wave: calm() ? 0 : o.wave || 0, flash: this.flash, sat: m.sat, vig: m.vig + (o.dread || 0), tint: m.tint, mistc: o.mistc || (world.map.theme === 'snow' ? [0.62, 0.72, 0.82] : [m.amb[0] * 0.9 + 0.1, m.amb[1] * 0.95 + 0.11, m.amb[2] * 0.95 + 0.13]), bloom: 0.55 + m.lamps * 0.45 });
+    this.post.draw({ scene: this.scene, light: this.light, glow: this.glow, fx: X - Math.floor(X), fy: Y - Math.floor(Y), cx, cy, ex: (o.eye?.x || 0) - cx, ey: (o.eye?.y || 0) - 8 - cy, clr: o.eye ? o.clear : 0, time: t, mist: (o.fog || 0) + m.mist, cloud: m.cloud, wave: calm() ? 0 : o.wave || 0, flash: this.flash, sat: m.sat, vig: m.vig + (o.dread || 0), tint: m.tint, mistc: o.mistc || (world.map.theme === 'snow' ? [0.62, 0.72, 0.82] : [m.amb[0] * 0.9 + 0.1, m.amb[1] * 0.95 + 0.11, m.amb[2] * 0.95 + 0.13]), bloom: 0.55 + m.lamps * 0.45 });
   }
   // for title and story pictures: draw(s, glow, light, w, h, t) paints the whole view
   compose(dt, draw, o = {}) {

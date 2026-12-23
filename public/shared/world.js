@@ -122,8 +122,8 @@ export function buildWorld(map) {
   for (const [k, x, y, o] of map.props) place({ k, x, y, ...(o || {}) });
 
   // Keep greenery away from anything a player has to reach.
-  const keep = [...map.stations, ...map.hides, ...map.spawns.map(([x, y]) => ({ x, y })), map.fire, map.radio, map.boat].map((s) => [s.x, s.y, 30]);
-  for (const p of map.props) { const f = FOOT[p[0]]; keep.push([p[1], p[2] - 6, f ? f[0] / 2 + 14 : 12]); }
+  const keep = [...map.stations, ...map.hides, ...map.spawns.map(([x, y]) => ({ x, y })), map.fire, map.radio, map.boat].map((s) => [s.x, s.y, 36]);
+  for (const p of map.props) { const f = FOOT[p[0]]; keep.push([p[1], p[2] - 6, f ? f[0] / 2 + 24 : 12]); }
   const R = rng(seed * 7 + 5), placed = [];
   for (const s of map.scatter || []) {
     for (let n = 0, tries = 0; n < s.n && tries < s.n * 30; tries++) {
