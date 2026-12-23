@@ -82,7 +82,7 @@ export class Game {
   camp(dt, g, ph) {
     const st = this.stage, m = st.world.map, t = this.sincePh, tall = st.H > st.W; let focus = { x: m.fire.x, y: m.fire.y - 4 }, md = MOODS.camp, people = [], o = { fire: 1.1, fireflies: true };
     // keep the fire in the part of the screen the panel leaves free
-    const short = !tall && st.H / st.dpr < 520, off = tall ? st.h * (ph === P.LOBBY ? 0.26 : ph === P.MEETING ? 0.35 : 0.12) : short ? 0 : st.h * (ph === P.MEETING ? 0.27 : ph === P.END ? 0.12 : 0), side = tall ? 0 : ph === P.LOBBY ? (short ? 0.27 : 0.17) : short && ph === P.MEETING ? 0.36 : short && ph === P.END ? 0.2 : 0; const seats = this.campers();
+    const short = !tall && st.H / st.dpr < 520, off = tall ? st.h * (ph === P.LOBBY ? 0.26 : ph === P.MEETING ? 0.35 : ph === P.END && S.result?.winner === 'crew' ? 0.2 : 0.12) : short ? 0 : st.h * (ph === P.MEETING ? 0.27 : ph === P.END ? 0.12 : 0), side = tall ? 0 : ph === P.LOBBY ? (short ? 0.27 : 0.17) : short && ph === P.MEETING ? 0.36 : short && ph === P.END ? 0.26 : 0; const seats = this.campers();
     if (ph === P.SIGNAL) { focus = { x: m.radio.x + 20, y: m.radio.y - 30 }; md = MOODS.dusk; o.rings = true; if (Math.random() < dt * 0.9) { st.bolt(); sfx.thunder(); } }
     else if (ph === P.END && S.result) {
       const win = S.result.winner; md = win === 'crew' ? MOODS.dawn : MOODS.night;
