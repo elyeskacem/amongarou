@@ -76,13 +76,13 @@ export class Game {
   }
   phaseChanged(was, ph) {
     this.sincePh = 0; this.ents.clear(); this.stick = null; this.busy = null; this.first = true; const st = this.stage; st.rain = 0; if (ph !== P.DAY || was !== P.NIGHT) st.parts = [];
-    if (ph === P.NIGHT) { sfx.howl(); ambience('night'); st.decals = []; } if (ph === P.DAY) ambience('day'); if ([P.LOBBY, P.ROLE, P.MEETING, P.VERDICT].includes(ph)) ambience('camp'); if (ph === P.ESCAPE) { ambience('storm'); sfx.howl(0.7); st.bolt(); sfx.thunder(); } if (ph === P.SIGNAL) sfx.signal(); if (ph === P.MEETING) sfx.bell(); if (ph === P.ROLE) sfx.reveal(); if (ph === P.END) ambience('camp');
+    if (ph === P.NIGHT) { sfx.howl(); ambience('night'); st.decals = []; } if (ph === P.DAY) ambience('day'); if ([P.LOBBY, P.ROLE, P.MEETING, P.VERDICT].includes(ph)) ambience('camp'); if (ph === P.ESCAPE) { ambience('storm'); sfx.howl(0.7); st.bolt(); sfx.thunder(); } if (ph === P.SIGNAL) sfx.signal(); if (ph === P.MEETING) sfx.bell(); if (ph === P.ROLE) sfx.reveal(); if (ph === P.END) { ambience('camp'); this.first = true; }
   }
   campers() { const m = this.stage.world.map, seats = m.spawns, out = []; let i = 0; for (const p of S.room.players) { if (p.spec && S.g.ph !== P.LOBBY) continue; const k = i++ % seats.length; out.push({ p, x: seats[k][0], y: seats[k][1], dir: seats[k][0] < m.fire.x - 14 ? 1 : seats[k][0] > m.fire.x + 14 ? 3 : seats[k][1] > m.fire.y ? 2 : 0 }); } return out; }
   camp(dt, g, ph) {
     const st = this.stage, m = st.world.map, t = this.sincePh, tall = st.H > st.W; let focus = { x: m.fire.x, y: m.fire.y - 4 }, md = MOODS.camp, people = [], o = { fire: 1.1, fireflies: true };
     // keep the fire in the part of the screen the panel leaves free
-    const short = !tall && st.H / st.dpr < 520, off = tall ? st.h * (ph === P.LOBBY ? 0.26 : ph === P.MEETING ? 0.35 : ph === P.END && S.result?.winner === 'crew' ? 0.2 : 0.12) : short ? 0 : st.h * (ph === P.MEETING ? 0.27 : ph === P.END ? 0.12 : 0), side = tall ? 0 : ph === P.LOBBY ? (short ? 0.27 : 0.17) : short && ph === P.MEETING ? 0.36 : short && ph === P.END ? 0.26 : 0; const seats = this.campers();
+    const short = !tall && st.H / st.dpr < 520, off = tall ? st.h * (ph === P.LOBBY ? 0.26 : ph === P.MEETING ? 0.35 : ph === P.END && S.result?.winner === 'crew' ? 0.1 : 0.12) : short ? 0 : st.h * (ph === P.MEETING ? 0.27 : ph === P.END ? 0.12 : 0), side = tall ? 0 : ph === P.LOBBY ? (short ? 0.27 : 0.17) : short && ph === P.MEETING ? 0.36 : short && ph === P.END ? 0.26 : 0; const seats = this.campers();
     if (ph === P.SIGNAL) { focus = { x: m.radio.x + 20, y: m.radio.y - 30 }; md = MOODS.dusk; o.rings = true; if (Math.random() < dt * 0.9) { st.bolt(); sfx.thunder(); } }
     else if (ph === P.END && S.result) {
       const win = S.result.winner; md = win === 'crew' ? MOODS.dawn : MOODS.night;
@@ -92,7 +92,7 @@ export class Game {
       const out = ph === P.VERDICT && S.verdict?.out; people = seats.filter((s) => s.p.alive || s.p.id === out).map((s, i) => { const e = { x: s.x, y: s.y, dir: s.dir, look: s.p.look, form: 0, ph: i * 1.3, asleep: !s.p.conn && !s.p.bot }; if (s.p.id === out && t > 3) { const k = Math.min(1, (t - 3) / 4.2); e.y += k * 120; e.x += (s.x < m.fire.x ? -1 : 1) * k * 26; e.dir = 0; e.moving = true; e.a = Math.max(0, 1 - Math.max(0, k - 0.55) * 2.3); } return e; });
       if (ph === P.MEETING) md = mood('camp', 'dawn', 0.35);
     }
-    st.look(focus.x + side * st.w, focus.y, dt, this.first, off); this.first = false;
+    st.look(focus.x + side * st.w, focus.y, dt, this.first, off, ph === P.END ? st.h : 0); this.first = false;
     st.render(dt, { ...o, people, mood: md });
     if (o.rings && !calm()) { const [x, y] = st.toScreen(m.radio.x + 52, m.radio.y - 118); g.strokeStyle = '#5dffe0'; g.lineWidth = 3; for (let i = 0; i < 4; i++) { const r = ((st.t * 90 + i * 60) % 240) + 4; g.globalAlpha = Math.max(0, 1 - r / 240); g.beginPath(); g.arc(x, y, r, 0, 7); g.stroke(); } g.globalAlpha = 1; }
     if (ph !== P.END && ph !== P.SIGNAL) for (const s of seats) if (s.p.alive) { this.label(g, s.x, s.y - 28, s.p.name, S.voted.has(s.p.id) && ph === P.MEETING ? '#7dff9a' : '#fbf6e6'); this.bubble(g, s.p.id, s.x, s.y - 30, dt); }
@@ -133,6 +133,6 @@ export class Game {
     if (pr.stun > performance.now() && pr.alive) this.label(g, me.x, me.y - 38, pr.beast ? 'Stunned' : '', '#5dffe0');
     const s = this.stick; if (s && matchMedia('(pointer: coarse)').matches) { g.fillStyle = 'rgba(20,16,31,.35)'; g.strokeStyle = 'rgba(251,246,230,.5)'; g.lineWidth = 3; g.beginPath(); g.arc(s.ox, s.oy, 52, 0, 7); g.fill(); g.stroke(); g.fillStyle = 'rgba(255,211,107,.9)'; g.beginPath(); g.arc(s.x, s.y, 22, 0, 7); g.fill(); g.strokeStyle = '#1a1626'; g.stroke(); }
   }
-  label(g, x, y, n, c) { const [a, b] = this.stage.toScreen(x, y); g.font = '17px "Jersey 15", monospace'; g.textAlign = 'center'; g.textBaseline = 'alphabetic'; g.lineWidth = 4; g.lineJoin = 'round'; g.strokeStyle = 'rgba(16,12,28,.9)'; g.strokeText(n, a, b); g.fillStyle = c; g.fillText(n, a, b); }
+  label(g, x, y, n, c) { const [a, b] = this.stage.toScreen(x, y); g.font = `${innerWidth >= 1100 && innerHeight >= 640 ? 21 : 17}px "Jersey 15", monospace`; g.textAlign = 'center'; g.textBaseline = 'alphabetic'; g.lineWidth = 4; g.lineJoin = 'round'; g.strokeStyle = 'rgba(16,12,28,.9)'; g.strokeText(n, a, b); g.fillStyle = c; g.fillText(n, a, b); }
   bubble(g, id, x, y, dt) { const e = this.emotes.find((q) => q.id === id); if (!e) return; e.t += dt; const [a, b0] = this.stage.toScreen(x, y), k = Math.min(1, e.t * 7), s = 38 * (k < 1 ? k * 1.12 : 1), b = b0 - 20 - (calm() ? 0 : Math.sin(e.t * 5) * 2); g.globalAlpha = Math.min(1, (2.4 - e.t) * 4); g.fillStyle = '#1a1626'; g.fillRect(a - s / 2 - 3, b - s - 3, s + 6, s + 6); g.fillStyle = '#2b3760'; g.fillRect(a - s / 2, b - s, s, s); g.fillStyle = '#4a5a92'; g.fillRect(a - s / 2, b - s, s, 3); g.fillStyle = '#1a1626'; g.fillRect(a - 4, b + 3, 8, 4); g.imageSmoothingEnabled = false; g.drawImage(icon(e.e, 3), a - s * 0.4, b - s * 0.9, s * 0.8, s * 0.8); g.globalAlpha = 1; }
 }

@@ -66,9 +66,9 @@ export class Stage {
   }
   toScreen(x, y) { return [((x - this.view.x) * this.zoom) / this.dpr, ((y - this.view.y) * this.zoom) / this.dpr]; }
   toWorld(px, py) { return [(px * this.dpr) / this.zoom + this.view.x, (py * this.dpr) / this.zoom + this.view.y]; }
-  look(x, y, dt, snap, offY = 0) {
+  look(x, y, dt, snap, offY = 0, over = 0) {
     const vw = this.w - 2, vh = this.h - 2, w = this.world, clamp = (v, lo, hi) => (hi < lo ? (lo + hi) / 2 : Math.max(lo, Math.min(hi, v)));
-    const tx = clamp(x - vw / 2, 0, w.w - vw), ty = clamp(y - vh / 2 + offY, 0, w.h - vh), k = snap ? 1 : 1 - Math.exp(-dt * 7);
+    const tx = clamp(x - vw / 2, 0, w.w - vw), ty = clamp(y - vh / 2 + offY, 0, w.h - vh + over), k = snap ? 1 : 1 - Math.exp(-dt * 7);
     this.cam.x = lerp(this.cam.x, tx, k); this.cam.y = lerp(this.cam.y, ty, k);
   }
   add(p) { if (this.parts.length < 520) this.parts.push({ z: 0, vx: 0, vy: 0, vz: 0, g: 0, t: 0, life: 1, s: 1, ...p }); }

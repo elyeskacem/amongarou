@@ -122,6 +122,7 @@ export function buildWorld(map) {
   for (const [k, x, y, o] of map.props) place({ k, x, y, ...(o || {}) });
 
   // Keep greenery away from anything a player has to reach.
+  const tall = new Set(['pine', 'tree', 'palm', 'palm2', 'icicle']);
   const keep = [...map.stations, ...map.hides, ...map.spawns.map(([x, y]) => ({ x, y })), map.fire, map.radio, map.boat].map((s) => [s.x, s.y, 36]);
   for (const p of map.props) { const f = FOOT[p[0]]; keep.push([p[1], p[2] - 6, f ? f[0] / 2 + 24 : 12]); }
   const R = rng(seed * 7 + 5), placed = [];
@@ -132,6 +133,7 @@ export function buildWorld(map) {
       if (!s.on.includes(t) || terrainAt(x, y - 6) < T.SHORE) continue;
       const gap = s.gap ?? 14;
       if (FOOT[s.k] && pathAt(x, y) < 10) continue;
+      if (tall.has(s.k) && Math.abs(x - map.fire.x) < 96 && y > map.fire.y && y < map.fire.y + 116) continue; // nothing in front of the campfire
       if (keep.some(([a, b, r]) => (a - x) * (a - x) + (b - y) * (b - y) < r * r)) continue;
       if (placed.some(([a, b, g]) => { const q = Math.max(g, gap); return (a - x) * (a - x) + (b - y) * (b - y) * 1.6 < q * q; })) continue;
       placed.push([x, y, FOOT[s.k] ? gap : gap * 0.6]);

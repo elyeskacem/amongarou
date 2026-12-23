@@ -1,7 +1,7 @@
 import { Game } from './game.js';
 import { Net } from './net.js';
 import { S, reset, player } from './state.js';
-import { h, toast, closeSheet, swap, $, store } from './dom.js';
+import { h, toast, hush, closeSheet, swap, $, store } from './dom.js';
 import * as V from './screens.js';
 import { sfx, unlock } from './audio.js';
 import { cleanCode, ROLES, PHASE as P } from '../shared/rules.js';
@@ -38,7 +38,7 @@ function receive(m) {
     case 'meet': S.meet = m; S.voted = new Set(m.voted); if (S.voted.has(S.id) && S.myVote === null) S.myVote = 'skip'; shown = ''; show(); break;
     case 'voted': S.voted.add(m.id); view?.voted?.(); break;
     case 'verdict': S.verdict = m; view?.verdict?.(); break;
-    case 'end': S.result = m; view?.end && S.g.ph === P.END && view.end(); break;
+    case 'end': S.result = m; hush(); view?.end && S.g.ph === P.END && view.end(); break;
     case 'note': toast(m.m, m.good); if (!m.good) sfx.no(); break;
     case 'read': toast(m.inf ? `${player(m.id)?.name} is infected.` : `${player(m.id)?.name} is clean.`, !m.inf); sfx.reveal(); break;
     case 'fixed': game.stage.burst(game.me.x, game.me.y - 8, 16, (i) => ({ z: 10, vx: Math.cos(i) * 40, vy: Math.sin(i) * 18, vz: 34, g: 60, life: 0.8, c: i % 2 ? '#5dffe0' : '#ffd36b', s: 2, glow: 1 })); toast(S.priv.role === 'infected' && S.priv.alive ? 'Nobody noticed. That repair did nothing.' : S.g.ph === P.NIGHT ? 'Repair done. It counts double.' : 'Repair done.', true); break;
