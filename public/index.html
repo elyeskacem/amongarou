@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>The Last Flight</title>
+<meta name="description" content="A short multiplayer pixel art game of secret roles. Fix the radio, survive the night, and find out which of you is not human.">
+<meta name="theme-color" content="#0a0e24">
+<meta property="og:title" content="The Last Flight">
+<meta property="og:description" content="Flight 306 never landed. Some of the survivors are not human any more. Play with 4 to 10 friends.">
+<meta property="og:image" content="/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="/app.webmanifest">
+<link rel="icon" href="/icon.png">
+<link rel="apple-touch-icon" href="/icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preload" href="/fonts/pixelify-sans-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/jersey-15-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<canvas id="view" aria-hidden="true"></canvas>
+<canvas id="over" aria-hidden="true"></canvas>
+<main id="ui"></main>
+<div id="say" class="sr" aria-live="polite"></div>
+<noscript><p class="nojs">The Last Flight needs JavaScript to run.</p></noscript>
+<script type="module" src="/js/main.js"></script>
+</body>
+</html>
