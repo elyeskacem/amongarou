@@ -30,6 +30,8 @@ const I = {
   radio: ['.g.........g', '..g...r...g.', 'g.g..rrr..g.', 'g.g...r...g.', '..g...w...g.', '.g...www...g', '.....w.w....', '....ww.ww...', '....w.w.w...', '...ww.w.ww..', '...w.www.w..', '..wwwwwwwww.'],
   boat: ['......w.....', '......ww....', '......www...', '......wwww..', '......wwwww.', '......w.....', '.rrrrrrrrrrr', '.bbbbbbbbbb.', '..bbbbbbbb..', '............', 'm.mm.mm.mm.m', '............'],
   lock: ['............', '....gggg....', '...gg..gg...', '...g....g...', '..yyyyyyyy..', '..yyykkyyy..', '..yyykkyyy..', '..yyyykyyy..', '..yyyyyyyy..', '..oooooooo..', '............', '............'],
+  sun: ['.....yy.....', '.y...yy...y.', '..y......y..', '....oooo....', '...oyyyyo...', 'yy.oyyyyo.yy', 'yy.oyyyyo.yy', '...oyyyyo...', '....oooo....', '..y......y..', '.y...yy...y.', '.....yy.....'],
+  moon: ['....www.....', '..wwww......', '.wwww....y..', '.www........', 'wwww........', 'wwww......y.', 'wwww........', 'wwwww.......', '.wwwww....w.', '.wwwwwwwwww.', '..wwwwwwww..', '....wwww....'],
   zzz: ['............', '......wwwww.', '.........w..', '........w...', '.......w....', '......wwwww.', '.wwww.......', '...w........', '..w.........', '.wwww.......', '............', '............'],
 };
 export const iconNames = Object.keys(I);

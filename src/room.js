@@ -194,7 +194,7 @@ export class Room {
     this.deal(seats);
     this.chat = [];
     this.pushRoom();
-    this.go(PHASE.INTRO, this.secs('intro'));
+    this.go(PHASE.INTRO, this.secs('intro') * (this.settings.map === 'island' ? 1 : 0.72));
     for (const p of this.list) { this.send(p.id, { t: 'pos', x: p.x, y: p.y }); if (p.bot) resetBrain(this, p); }
     return true;
   }
@@ -369,8 +369,8 @@ export class Room {
   }
   configure(m) {
     const s = this.settings;
-    if (MAPS[m.map] && m.map !== s.map) { s.map = m.map; this.list.forEach((p, i) => this.seat(p, i)); }
-    if (PACE[m.pace]) s.pace = m.pace;
+    if (Object.hasOwn(MAPS, m.map) && m.map !== s.map) { s.map = m.map; this.list.forEach((p, i) => this.seat(p, i)); }
+    if (Object.hasOwn(PACE, m.pace)) s.pace = m.pace;
     if ([0, 1, 2, 3].includes(m.infected)) s.infected = m.infected;
     if (typeof m.reveal === 'boolean') s.reveal = m.reveal;
     if (typeof m.open === 'boolean') s.open = m.open;
@@ -467,7 +467,7 @@ export class Room {
       }
       case 'role': return this.useRole(p, day, night, escape);
       case 'sab': {
-        const s = SABOTAGE[m.k]; if (!s || !inf || !p.alive || !day || this.sabReady > this.now) return;
+        const s = Object.hasOwn(SABOTAGE, m.k) && SABOTAGE[m.k]; if (!s || !inf || !p.alive || !day || this.sabReady > this.now) return;
         this.sabReady = this.now + SABOTAGE_COOLDOWN * 1000; p.stats.sabotages++;
         if (m.k === 'static') { if (this.jam) return; this.jam = true; for (const q of this.playing) q.busy = null; } else this.effect = { k: m.k, end: this.now + s.secs * 1000 };
         for (const q of this.beasts) q.dirty = true;

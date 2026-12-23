@@ -8,7 +8,7 @@ float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h
 float b4(vec2 p){vec2 q=mod(p,4.);float a=mod(q.x,2.),b=mod(q.y,2.),c=floor(q.x*.5),d=floor(q.y*.5);return ((a+b-2.*a*b)*2.+b)/4.+((c+d-2.*c*d)*2.+d)/16.-.47;}
 void main(){vec2 uv=vec2(v.x,1.-v.y);vec2 px=uv*(res-2.)+1.+frac;if(wave>0.)px+=vec2(sin(px.y*.09+time*3.)*wave,cos(px.x*.07+time*2.3)*wave*.6);
 vec2 cell=floor(px),s=(cell+.5)/res,wp=cell+cam;vec3 c=texture2D(scene,s).rgb;vec3 l=texture2D(light,s).rgb*2.;
-float k=b4(cell);l=floor(l*22.+k+.5)/22.;
+l=mix(l,1.+(l-1.)*.38,step(1.,l));float k=b4(cell);l=floor(l*22.+k+.5)/22.;
 if(cloud>0.){float q=n(wp*.007+vec2(time*.03,time*.012))*.65+n(wp*.019+vec2(time*.04,0.))*.35;l*=1.-cloud*floor(smoothstep(.5,.68,q)*3.+.5+k*.8)/3.;}
 float g=dot(c,vec3(.3,.59,.11));c=mix(vec3(g),c,sat)*l;c+=texture2D(glow,s).rgb*.55;c+=texture2D(bloom,px/res).rgb*bl;
 if(mist>0.){float m=n(wp*.012+vec2(time*.05,time*.02))*.6+n(wp*.031-vec2(time*.07,0.))*.4;m=floor(smoothstep(.25,.95,m+mist*.35)*7.+k+.5)/7.;c=mix(c,mistc,clamp(m*mist,0.,.93));}

@@ -52,5 +52,5 @@ document.addEventListener('dblclick', (e) => e.preventDefault());
 
 const invited = cleanCode((location.pathname.match(/^\/r\/([A-Za-z]{4})/) || [])[1]);
 if (invited && store.get('seat:' + invited) && V.me.name) { V.home(invited); app.join(invited); } else go(invited || null);
-let last = performance.now(); (function loop(now) { requestAnimationFrame(loop); if (document.hidden) return; const dt = Math.min(0.1, (now - last) / 1000 || 0.016); last = now; try { game.frame(dt); view?.frame?.(); } catch (e) { if (!loop.told) { loop.told = true; console.error(e); } } })(last);
+let last = performance.now(); (function loop(now) { requestAnimationFrame(loop); if (document.hidden) return; const dt = Math.max(0, Math.min(0.1, (now - last) / 1000 || 0.016)); last = now; try { game.frame(dt); view?.frame?.(); } catch (e) { if (!loop.told) { loop.told = true; console.error(e); } } })(last);
 window.__tlf = { S, game, net };

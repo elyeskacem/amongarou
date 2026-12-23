@@ -15,7 +15,7 @@ export default {
   floors: [{ x: 872, y: 688, w: 24, h: 100, kind: 'pier' }, { x: 800, y: 676, w: 96, h: 24, kind: 'pier' }, { x: 864, y: 772, w: 72, h: 24, kind: 'pier' }],
   props: [
     ['fire', 560, 450], ['hut', 462, 408], ['hut2', 560, 366], ['hut', 664, 398, { flip: 1 }], ['hut2', 468, 500, { flip: 1 }], ['well', 636, 476], ['totem', 508, 392], ['totem', 612, 390],
-    ['torch', 520, 480], ['torch', 604, 484], ['log', 524, 462, { v: 0.2 }], ['log', 598, 458, { v: 0.7 }],
+    ['torch', 490, 474], ['torch', 632, 500], ['log', 524, 462, { v: 0.2 }], ['log', 598, 458, { v: 0.7 }],
     ['fuselage', 284, 622], ['tail', 172, 580], ['wing', 356, 706], ['engine', 420, 668], ['seat', 236, 668], ['seat', 252, 676], ['suitcase', 330, 660], ['suitcase', 210, 640], ['suitcase', 392, 640], ['crate', 366, 640],
     ['tower', 872, 208], ['radiohut', 820, 214], ['crate', 790, 240], ['barrel', 892, 246], ['torch', 846, 262],
     ['statue', 262, 224], ['statue', 218, 262, { v: 0.6 }], ['flower', 236, 244], ['flower', 290, 246], ['flower', 226, 286], ['flower', 300, 282], ['flower', 262, 300], ['flower', 246, 270], ['flower', 282, 268], ['grave', 312, 236], ['grave', 326, 246],
@@ -24,7 +24,7 @@ export default {
     ['flower', 400, 392], ['flower', 905, 372], ['flower', 640, 566], ['flower', 520, 600], ['flower', 160, 372],
   ],
   scatter: [
-    { k: 'palm', n: 46, on: [T.SHORE], gap: 34 }, { k: 'tree', n: 95, on: [T.DENSE], gap: 25 }, { k: 'palm2', n: 40, on: [T.GROUND], gap: 40 }, { k: 'tree', n: 26, on: [T.GROUND], gap: 44 },
+    { k: 'palm', n: 46, on: [T.SHORE], gap: 34 }, { k: 'tree', n: 78, on: [T.DENSE], gap: 29 }, { k: 'palm2', n: 40, on: [T.GROUND], gap: 40 }, { k: 'tree', n: 26, on: [T.GROUND], gap: 44 },
     { k: 'rock', n: 18, on: [T.SHORE, T.GROUND], gap: 30 }, { k: 'rock2', n: 8, on: [T.GROUND, T.DENSE], gap: 46 }, { k: 'bush', n: 60, on: [T.GROUND, T.DENSE], gap: 18 },
     { k: 'fern', n: 90, on: [T.GROUND, T.DENSE], gap: 12 }, { k: 'grass', n: 170, on: [T.GROUND, T.DENSE], gap: 9 }, { k: 'flower', n: 26, on: [T.DENSE], gap: 40 },
   ],

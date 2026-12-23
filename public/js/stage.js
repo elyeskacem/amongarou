@@ -16,7 +16,7 @@ export const MOODS = {
   dusk:   { amb: [0.44, 0.31, 0.29], tint: [1.1, 0.97, 0.94], cloud: 0.12, mist: 0.06, sat: 1.08, vig: 0.35, lamps: 0.7, shadow: 0.34 },
   night:  { amb: [0.052, 0.066, 0.135], tint: [0.98, 1, 1.1], cloud: 0, mist: 0.1, sat: 0.95, vig: 0.4, lamps: 0.85, shadow: 0.12 },
   hunt:   { amb: [0.13, 0.055, 0.1], tint: [1.12, 0.92, 0.96], cloud: 0, mist: 0.05, sat: 0.8, vig: 0.55, lamps: 0.7, shadow: 0.12 },
-  camp:   { amb: [0.12, 0.12, 0.23], tint: [1.03, 0.99, 1], cloud: 0, mist: 0.05, sat: 1.05, vig: 0.42, lamps: 1.05, shadow: 0.16 },
+  camp:   { amb: [0.14, 0.14, 0.25], tint: [1.03, 0.99, 1], cloud: 0, mist: 0.05, sat: 1.05, vig: 0.42, lamps: 0.9, shadow: 0.16 },
   storm:  { amb: [0.17, 0.2, 0.29], tint: [0.96, 1, 1.07], cloud: 0, mist: 0.14, sat: 0.9, vig: 0.42, lamps: 1, shadow: 0.12 },
   ghost:  { amb: [0.27, 0.33, 0.45], tint: [0.92, 1, 1.1], cloud: 0, mist: 0.06, sat: 0.4, vig: 0.4, lamps: 0.8, shadow: 0.16 },
   dawn:   { amb: [0.42, 0.37, 0.42], tint: [1.07, 0.98, 1], cloud: 0.1, mist: 0.12, sat: 1, vig: 0.3, lamps: 0.5, shadow: 0.3 },
@@ -87,7 +87,7 @@ export class Stage {
     const X = this.cam.x + sx, Y = this.cam.y + sy, cx = Math.floor(X) - 1, cy = Math.floor(Y) - 1; this.view = { x: X, y: Y };
     s.setTransform(1, 0, 0, 1, 0, 0); s.fillStyle = world.map.theme === 'tropic' ? '#112c50' : '#0c1a34'; s.fillRect(0, 0, w, h); gl.globalCompositeOperation = 'source-over'; gl.setTransform(1, 0, 0, 1, 0, 0); gl.fillStyle = '#000'; gl.fillRect(0, 0, w, h);
     const lk = this.light.width / w; l.setTransform(1, 0, 0, 1, 0, 0); l.globalCompositeOperation = 'source-over'; l.fillStyle = `rgb(${m.amb.map((v) => Math.round(v * 255)).join()})`; l.fillRect(0, 0, this.light.width, this.light.height); l.globalCompositeOperation = 'lighter';
-    const lamp = (x, y, r, c, a) => { if (x + r < cx || y + r < cy || x - r > cx + w || y - r > cy + h || a <= 0) return; l.globalAlpha = Math.min(1, a * 0.55); const d = disc(c); l.drawImage(d, (x - r - cx) * lk, (y - r * 0.86 - cy) * lk, r * 2 * lk, r * 1.72 * lk); if (a > 1.6) l.drawImage(d, (x - r - cx) * lk, (y - r * 0.86 - cy) * lk, r * 2 * lk, r * 1.72 * lk); };
+    const lamp = (x, y, r, c, a) => { if (x + r < cx || y + r < cy || x - r > cx + w || y - r > cy + h || a <= 0) return; l.globalAlpha = Math.min(1, a * 0.45); const d = disc(c); l.drawImage(d, (x - r - cx) * lk, (y - r * 0.86 - cy) * lk, r * 2 * lk, r * 1.72 * lk); if (a > 2.2) { l.globalAlpha = Math.min(1, (a - 2.2) * 0.45); l.drawImage(d, (x - r - cx) * lk, (y - r * 0.86 - cy) * lk, r * 2 * lk, r * 1.72 * lk); } };
 
     s.drawImage(this.art.base, -cx, -cy); s.drawImage(this.art.foam[calm() ? 0 : Math.floor(t * 3.4) % this.art.foam.length], -cx, -cy);
     for (const d of this.decals) { s.fillStyle = d.c; s.fillRect((d.x - cx) | 0, (d.y - cy) | 0, 2, 1); }
@@ -108,7 +108,7 @@ export class Stage {
       const q = it.s, f = q.f.length > 1 && !calm() ? Math.floor(t * q.fps + it.ph * 7) % q.f.length : 0; let x = it.x - q.ax - cx; const y = it.y - q.ay - cy;
       if (it.rustle > t) x += Math.round(Math.sin(t * 60) * 1.5);
       if (q.sh || q.h > 20) { gl.globalCompositeOperation = 'destination-out'; gl.drawImage(q.f[f], x, y); gl.globalCompositeOperation = 'destination-over'; gl.fillStyle = '#000'; gl.fillRect(x, y, q.w, q.h); gl.globalCompositeOperation = 'source-over'; }
-      const cover = me && q.h > 34 && me.y < it.y - 2 && me.y > it.y - q.h + 6 && Math.abs(me.x - it.x) < q.w / 2 - 3 && it.k !== 'fire'; it.fade = lerp(it.fade ?? 1, cover ? 0.42 : 1, 0.16);
+      const cover = me && q.h > 34 && me.y < it.y - 2 && me.y > it.y - q.h + 6 && Math.abs(me.x - it.x) < q.w / 2 - 3 && it.k !== 'fire'; it.fade = lerp(it.fade ?? 1, cover ? 0.3 : 1, 0.16);
       s.globalAlpha = it.fade; s.drawImage(q.f[f], x, y); s.globalAlpha = 1;
       if (q.g?.[f]) { gl.globalAlpha = it.k === 'tower' && f === 0 ? 0.2 : 0.9; gl.drawImage(q.g[f], x, y); gl.globalAlpha = 1; }
       if (q.light) { const L = q.light, a = L.a * (L.flicker ? 0.92 + Math.sin(t * 11 + it.ph * 20) * 0.05 + Math.sin(t * 23 + it.ph * 9) * 0.04 : 1) * (L.blink ? (f ? 1 : 0.15) : 1); lamp(it.x + (L.x || 0), it.y + L.y, L.r * (it.k === 'fire' ? o.fire || 1 : 1), L.c, a * m.lamps * (it.k === 'fire' ? 1.3 : 1)); }
