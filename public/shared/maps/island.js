@@ -1,0 +1,50 @@
+import { T } from '../world.js';
+// Flight 306 came down here. x and y are world pixels.
+export default {
+  id: 'island', name: 'Crash Island', theme: 'tropic', seed: 306, w: 1120, h: 864, shore: 30,
+  blurb: 'A village nobody left on purpose.',
+  land: [[560, 420, 430, 300], [300, 560, 230, 220], [830, 330, 220, 220], [770, 600, 230, 160], [290, 290, 220, 190]],
+  water: [[585, 205, 78, 42], [980, 560, 60, 70]],
+  clearings: [[560, 446, 92, 62], [838, 236, 62, 40], [262, 262, 66, 46], [300, 640, 120, 50], [800, 668, 70, 34], [168, 470, 40, 30]],
+  paths: [
+    [8, 560, 446, 470, 520, 380, 590, 300, 640], [8, 560, 446, 690, 400, 770, 310, 838, 236], [8, 560, 446, 430, 370, 340, 310, 262, 262],
+    [8, 560, 446, 660, 540, 740, 620, 800, 668], [7, 380, 590, 270, 520, 168, 470], [7, 168, 470, 190, 360, 262, 262],
+    [7, 770, 310, 850, 420, 850, 540, 800, 668], [6, 560, 446, 560, 340, 500, 262], [6, 262, 262, 380, 225, 500, 262], [6, 660, 255, 740, 290, 770, 310], [6, 300, 640, 450, 700, 600, 690, 740, 620],
+  ],
+  dense: [[420, 440, 80, 60], [690, 500, 70, 50], [380, 330, 90, 40], [900, 330, 70, 90], [220, 380, 60, 60], [560, 610, 130, 40]],
+  floors: [{ x: 872, y: 688, w: 24, h: 100, kind: 'pier' }, { x: 800, y: 676, w: 96, h: 24, kind: 'pier' }, { x: 864, y: 772, w: 72, h: 24, kind: 'pier' }],
+  props: [
+    ['fire', 560, 450], ['hut', 462, 408], ['hut2', 560, 366], ['hut', 664, 398, { flip: 1 }], ['hut2', 468, 500, { flip: 1 }], ['well', 636, 476], ['totem', 508, 392], ['totem', 612, 390],
+    ['torch', 520, 480], ['torch', 604, 484], ['log', 524, 462, { v: 0.2 }], ['log', 598, 458, { v: 0.7 }],
+    ['fuselage', 284, 622], ['tail', 172, 580], ['wing', 356, 706], ['engine', 420, 668], ['seat', 236, 668], ['seat', 252, 676], ['suitcase', 330, 660], ['suitcase', 210, 640], ['suitcase', 392, 640], ['crate', 366, 640],
+    ['tower', 872, 208], ['radiohut', 820, 214], ['crate', 790, 240], ['barrel', 892, 246], ['torch', 846, 262],
+    ['statue', 262, 224], ['statue', 218, 262, { v: 0.6 }], ['flower', 236, 244], ['flower', 290, 246], ['flower', 226, 286], ['flower', 300, 282], ['flower', 262, 300], ['flower', 246, 270], ['flower', 282, 268], ['grave', 312, 236], ['grave', 326, 246],
+    ['cave', 150, 434], ['torch', 112, 452], ['torch', 192, 452], ['bones', 204, 492], ['bones', 126, 486],
+    ['tent', 744, 556], ['pole', 856, 420], ['pole', 846, 520], ['pole', 790, 312], ['crate', 832, 658], ['barrel', 846, 664], ['driftwood', 700, 706], ['driftwood', 520, 716], ['boat', 960, 792, { hidden: true }],
+    ['flower', 400, 392], ['flower', 905, 372], ['flower', 640, 566], ['flower', 520, 600], ['flower', 160, 372],
+  ],
+  scatter: [
+    { k: 'palm', n: 46, on: [T.SHORE], gap: 34 }, { k: 'tree', n: 95, on: [T.DENSE], gap: 25 }, { k: 'palm2', n: 40, on: [T.GROUND], gap: 40 }, { k: 'tree', n: 26, on: [T.GROUND], gap: 44 },
+    { k: 'rock', n: 18, on: [T.SHORE, T.GROUND], gap: 30 }, { k: 'rock2', n: 8, on: [T.GROUND, T.DENSE], gap: 46 }, { k: 'bush', n: 60, on: [T.GROUND, T.DENSE], gap: 18 },
+    { k: 'fern', n: 90, on: [T.GROUND, T.DENSE], gap: 12 }, { k: 'grass', n: 170, on: [T.GROUND, T.DENSE], gap: 9 }, { k: 'flower', n: 26, on: [T.DENSE], gap: 40 },
+  ],
+  stations: [
+    { id: 'cockpit', x: 350, y: 630, task: 'lights', name: 'Restart the cockpit', place: 'the plane' },
+    { id: 'fuel', x: 356, y: 716, task: 'fill', name: 'Drain fuel from the wing', place: 'the plane' },
+    { id: 'antenna', x: 872, y: 220, task: 'tune', name: 'Tune the antenna', place: 'the radio tower' },
+    { id: 'herbs', x: 262, y: 280, task: 'herbs', name: 'Pick clean herbs', place: 'the shrine' },
+    { id: 'crystal', x: 150, y: 446, task: 'hammer', name: 'Break copper loose', place: 'the cave' },
+    { id: 'pump', x: 500, y: 272, task: 'crank', name: 'Crank the water pump', place: 'the lagoon' },
+    { id: 'mast', x: 856, y: 430, task: 'circuit', name: 'Rewire the pole', place: 'the east path' },
+    { id: 'planks', x: 716, y: 690, task: 'gather', name: 'Gather driftwood', place: 'the south beach' },
+    { id: 'workshop', x: 462, y: 418, task: 'hammer', name: 'Hammer the casing', place: 'the village' },
+    { id: 'camp', x: 744, y: 566, task: 'circuit', name: 'Fix the battery pack', place: 'the camp' },
+  ],
+  hides: [
+    { id: 'h1', x: 404, y: 474, k: 'hidebush' }, { id: 'h2', x: 690, y: 446, k: 'hidebarrel' }, { id: 'h3', x: 218, y: 606, k: 'hidebarrel' }, { id: 'h4', x: 780, y: 262, k: 'hidebush' },
+    { id: 'h5', x: 330, y: 290, k: 'hidelog' }, { id: 'h6', x: 640, y: 640, k: 'hidelog' }, { id: 'h7', x: 880, y: 484, k: 'hidebush' }, { id: 'h8', x: 440, y: 262, k: 'hidebush' }, { id: 'h9', x: 220, y: 446, k: 'hidelog' },
+  ],
+  fire: { x: 560, y: 446 }, radio: { x: 820, y: 224 }, boat: { x: 916, y: 784 },
+  spawns: [[530, 478], [548, 486], [568, 488], [588, 480], [604, 466], [506, 446], [520, 440], [600, 442], [540, 426], [580, 424]],
+  places: [{ name: 'the village', x: 560, y: 430 }, { name: 'the plane', x: 300, y: 650 }, { name: 'the radio tower', x: 838, y: 230 }, { name: 'the shrine', x: 262, y: 262 }, { name: 'the cave', x: 165, y: 460 }, { name: 'the lagoon', x: 520, y: 260 }, { name: 'the east path', x: 850, y: 420 }, { name: 'the pier', x: 860, y: 690 }, { name: 'the south beach', x: 620, y: 690 }, { name: 'the camp', x: 740, y: 560 }],
+};
