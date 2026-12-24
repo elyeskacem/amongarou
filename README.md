@@ -79,6 +79,10 @@ npx wrangler login
 npm run deploy
 ```
 
+**A shorter `pages.dev` address**
+
+The `pages/` folder is a small Cloudflare Pages project that serves the same files and passes rooms to the Worker above, so both addresses share the same games. Deploy the Worker first. Then create a Pages project from this repository with the root directory `pages`, the build command `cp -r ../public dist` and the output directory `dist`.
+
 It also runs on any server with Node: `PORT=80 npm start`. The game uses WebSockets, so hosts for static pages alone, such as GitHub Pages, will not work.
 
 ## How it is built
@@ -93,6 +97,7 @@ src/room.js      one game: roles, phases, bites, votes, wins
 src/bots.js      players that fill empty seats
 src/worker.js    Cloudflare host, one Durable Object for each room
 server/node.js   the same game on plain Node
+pages/           an optional second address on Cloudflare Pages
 test/            engine tests and a simulator that plays full games
 ```
 

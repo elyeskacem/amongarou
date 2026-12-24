@@ -1,0 +1,9 @@
+// A second, shorter address for the same game, as a Cloudflare Pages project.
+// Pages serves the files. Rooms live in the Worker, reached through the GAME binding.
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "the-last-flight",
+  "pages_build_output_dir": "./dist",
+  "compatibility_date": "2026-12-01",
+  "services": [{ "binding": "GAME", "service": "the-last-flight" }]
+}
