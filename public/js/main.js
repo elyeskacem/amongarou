@@ -24,7 +24,7 @@ function receive(m) {
   switch (m.t) {
     case 'welcome': S.id = m.id; S.code = m.code; if (S.g.ph === 'none') shown = ''; break;
     case 'online': S.offline = false; bar?.remove(); bar = null; break;
-    case 'offline': S.offline = true; if (S.room && !bar) bar = document.body.appendChild(h('div.offline', { role: 'status' }, 'Connection lost. Getting you back in.')); break;
+    case 'offline': S.offline = true; if (S.room && !bar) bar = document.body.appendChild(h('div.offline', { role: 'status' }, 'Connection lost. Getting you back in.')); else if (!S.room && m.tries === 0) toast('Can\'t reach the room yet. Still trying.'); break;
     case 'bye': { const why = { missing: 'That room does not exist any more.', full: 'That room is full.', kicked: 'The host removed you from the room.', elsewhere: 'You opened this game in another tab.', network: 'The connection could not be restored.' }[m.why] || 'You left the room.'; net.close(); shown = ''; go(null); toast(why); break; }
     case 'room': S.room = m; show(); view?.room?.(); break;
     case 'g': { const was = S.g.ph; S.g = m; const n = performance.now(); S.endAt = m.left < 0 ? n + 1e9 : n + m.left; S.totalMs = m.total; if (was !== m.ph) { if (m.ph === P.MEETING) { S.voted.clear(); S.myVote = null; S.verdict = null; S.chat = []; } if (m.ph === P.LOBBY) { S.priv = {}; S.chat = was === P.END ? [] : S.chat; S.result = null; } if (m.ph === P.INTRO) { S.result = null; S.chat = []; } } show(); view?.state?.(); break; }
